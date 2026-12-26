@@ -10,7 +10,7 @@ const sent = new Set<string>()
 export function count(action: keyof typeof TITLES): void {
   if (sent.has(action)) return
   sent.add(action)
-  const send = () => window.goatcounter?.count?.({ path: `pou-pame-${action}`, title: TITLES[action], event: true })
+  const send = () => window.goatcounter?.count?.({ path: `${action}`, title: TITLES[action], event: true })
   if (window.goatcounter?.count) send()
   else addEventListener('load', send, { once: true })
 }
