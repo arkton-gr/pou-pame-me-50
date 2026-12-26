@@ -110,7 +110,8 @@ b.tag.plain { font-weight: 600; }
 .tips b, .tips small { display: block; }
 .tips b { font-weight: 600; line-height: 21px; }
 .tips small { color: var(--dim); }
-.tips { margin-bottom: 18px; }
+.tips { margin-bottom: 14px; }
+.hours { margin-bottom: 16px; color: var(--dim); font-size: 13px; }
 .second { margin-top: 8px; }
 #toast { position: fixed; left: 50%; bottom: 90px; z-index: 9; translate: -50%; width: max-content; max-width: calc(100vw - 40px); padding: 12px 18px; border-radius: var(--r); background: var(--ink); color: #fff; font-size: 15px; }
 #toast:empty { display: none; }

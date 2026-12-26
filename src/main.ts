@@ -98,6 +98,7 @@ function placeHtml(x: Estimate): string {
     <p class="split"><span>${FUEL_NAME[choice.fuel]} ${euro(x.fuel)}</span><span>${x.toll ? `Διόδια ${euro(x.toll)}` : 'Χωρίς διόδια'}</span></p>
     <h3>Τι να κάνεις εκεί</h3>
     <ul class="tips">${d.tips.map(([i, a, b]) => `<li>${icon(i)}<span><b>${a}</b><small>${b}</small></span></li>`).join('')}</ul>
+    ${d.tips.some(([i]) => i === 'temple' || i === 'castle') ? '<p class="hours">Μουσεία, κάστρα και αρχαία συχνά κλείνουν νωρίς ή κάποια μέρα. Δες το ωράριο πριν ξεκινήσεις.</p>' : ''}
     <a class="primary" data-count="maps" target="_blank" rel="noopener" href="${maps}">Οδηγίες στους Χάρτες</a>
     <button class="second" data-do="share">Στείλ' το στην παρέα</button>
     ${SOURCES}

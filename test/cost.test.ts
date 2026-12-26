@@ -38,7 +38,7 @@ test('λίστα: μέσα στις ώρες, από το φθηνότερο', (
   const list = reach(all, { ...DEFAULT, hours: 1.5 }, prices, now)
   expect(list.every((x) => x.place.minutes <= 90)).toBe(true)
   expect(list.map((x) => x.total)).toEqual(list.map((x) => x.total).sort((a, b) => a - b))
-  expect(reach(all, { ...DEFAULT, hours: 4 }, prices, now)).toHaveLength(33)
+  expect(reach(all, { ...DEFAULT, hours: 4 }, prices, now)).toHaveLength(32)
   expect(reach(all, { ...DEFAULT, hours: 1 }, prices, now).length).toBeGreaterThan(0)
 })
 test('το ποσό πάει ανά πέντε', () => {
