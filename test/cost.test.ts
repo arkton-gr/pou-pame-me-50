@@ -18,7 +18,7 @@ test('χρώματα: φτάνουν, λίγο κάτω, πολύ κάτω', () 
   expect(at('nafplio', { budget: 49 }).status).toBe('far')
 })
 test('διόδια ανά διαδρομή 2026, όπως τα δημοσιεύουν', () => {
-  const published = { chalkida: 3.9, korinthos: 4.6, loutraki: 4.6, nafplio: 7.55, nemea: 7.55, tripoli: 10.35, patra: 13.8, kalamata: 16.35, lamia: 15.1, 'kamena-vourla': 13, thiva: 5.7, xylokastro: 7.3, kalavryta: 10.1, nafpaktos: 29.7, sounio: 0 }
+  const published = { chalkida: 3.9, korinthos: 4.6, loutraki: 4.6, nafplio: 7.55, nemea: 7.55, tripoli: 10.35, patra: 13.8, kalamata: 16.35, lamia: 15.1, 'kamena-vourla': 13, thiva: 5.7, xylokastro: 7.3, kalavryta: 10.1, nafpaktos: 29.7, sounio: 0, kiato: 5.6, isthmia: 4.6, aigio: 11.1, orchomenos: 5.7, messini: 14.1, pavliani: 15.1 }
   for (const [id, sum] of Object.entries(published)) expect([id, oneWay(id, now)]).toEqual([id, sum])
 })
 test('διόδια 2027: Ελευσίνα-Πάτρα 14,40 και Κόρινθος-Καλαμάτα 12,35', () => {
@@ -34,11 +34,19 @@ test('κατανάλωση: εκτίμηση ή ό,τι έβαλε ο χρήστ
   expect(litresOf({ ...DEFAULT, litres: 6 })).toBe(6)
   expect(at('nafplio', { fuel: 'hybrid' }).fuel).toBeLessThan(at('nafplio').fuel)
 })
+test('κατανάλωση: ανεβαίνει με τα άτομα, όχι όταν την έβαλε ο χρήστης', () => {
+  expect([1, 2, 3, 4, 5].map((people) => litresOf({ ...DEFAULT, people }))).toEqual([7.4, 7.5, 7.7, 7.8, 8])
+  expect(litresOf({ ...DEFAULT, people: 5, litres: 6 })).toBe(6)
+  expect(at('kalamata', { people: 5 }).fuel).toBeGreaterThan(at('kalamata').fuel)
+})
+test('τουλάχιστον δύο προορισμοί για κάθε μισάωρο', () => {
+  for (let h = 60; h <= 240; h += 30) expect(all.filter((d) => d.minutes <= h && (h === 60 || d.minutes > h - 30)).length).toBeGreaterThan(2)
+})
 test('λίστα: μέσα στις ώρες, από το φθηνότερο', () => {
   const list = reach(all, { ...DEFAULT, hours: 1.5 }, prices, now)
   expect(list.every((x) => x.place.minutes <= 90)).toBe(true)
   expect(list.map((x) => x.total)).toEqual(list.map((x) => x.total).sort((a, b) => a - b))
-  expect(reach(all, { ...DEFAULT, hours: 4 }, prices, now)).toHaveLength(32)
+  expect(reach(all, { ...DEFAULT, hours: 4 }, prices, now)).toHaveLength(46)
   expect(reach(all, { ...DEFAULT, hours: 1 }, prices, now).length).toBeGreaterThan(0)
 })
 test('το ποσό πάει ανά πέντε', () => {

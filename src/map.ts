@@ -24,6 +24,16 @@ export function place(taken: readonly Box[], [x, y]: Point, w: number, h: number
   return null
 }
 
+/** Όταν γύρω από το σημείο δεν χωράει, η πλησιέστερη ελεύθερη θέση στο κάδρο. */
+function nearest(taken: readonly Box[], [x, y]: Point, w: number, h: number, W: number, H: number): Box | null {
+  let best: Box | null = null, min = Infinity
+  for (let a = 3; a + w <= W - 3; a += 5) for (let b = 3; b + h <= H - 3; b += 5) {
+    const box: Box = [a, b, w, h], far = Math.hypot(a + w / 2 - x, b + h / 2 - y)
+    if (far < min && !taken.some((t) => hit(box, t))) { min = far; best = box }
+  }
+  return best
+}
+
 const around = ([x, y]: Point, r: number): Box => [x - r, y - r, 2 * r, 2 * r]
 const at = (b: Box) => `left:${b[0].toFixed(1)}px;top:${b[1].toFixed(1)}px;width:${b[2].toFixed(1)}px;height:${b[3]}px`
 const line = (r: readonly Point[]) => 'M' + r.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')
@@ -77,17 +87,19 @@ export function detail(el: HTMLElement, x: Estimate, now: Date): void {
   const xs = d.route.map((p) => p[0]), ys = d.route.map((p) => p[1])
   const [ax, bx, ay, by] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
   const cover = Math.max(W / WORLD.w, H / WORLD.h)
-  const z = Math.max(cover, Math.min(cover * 3.6, (W - 120) / (bx - ax), (H - 120) / (by - ay)))
+  // Η διαδρομή χωράει πάνω από το κουμπί «Μόνο πήγαινε / Με επιστροφή».
+  const trip = el.parentElement!.querySelector<HTMLElement>('.trip')!, foot = trip.offsetHeight + 10
+  const z = Math.max(cover, Math.min(cover * 3.6, (W - 120) / (bx - ax), (H - foot - 66) / (by - ay)))
   const clamp = (v: number, max: number) => Math.min(Math.max(v, 0), max)
-  const f = frame(W, H, z, clamp(((ax + bx) / 2) * z - W / 2, WORLD.w * z - W), clamp(((ay + by) / 2) * z - H / 2 - 12, WORLD.h * z - H))
+  const f = frame(W, H, z, clamp(((ax + bx) / 2) * z - W / 2, WORLD.w * z - W), clamp(((ay + by) / 2) * z - (H - foot) / 2 - 6, WORLD.h * z - H))
   const road = d.route.map(f.to), a = road[0], e = road[road.length - 1]
   const right = e[0] < 130 && e[1] < 90
   el.parentElement!.classList.toggle('back-right', right)
   const stops = d.tolls.map(([, tx, ty]) => f.to([tx, ty]))
-  const taken: Box[] = [[right ? W - 100 : 0, 0, 100, 66], ...[a, e, ...stops].map((p) => around(p, 8))]
+  const taken: Box[] = [[right ? W - 100 : 0, 0, 100, 66], [W - trip.offsetWidth - 18, H - foot - 6, trip.offsetWidth + 18, foot + 6], ...[a, e, ...stops].map((p) => around(p, 8))]
   const label = (p: Point, text: string, h: number, gap: number): Box => {
     const w = width(text, 13) + 14
-    const box = place(taken, p, w, h, W, H, [gap, gap + 20, gap + 38]) ?? [clamp(p[0] - w / 2, W - w - 3), clamp(p[1] + gap, H - h - 3), w, h] as Box
+    const box = place(taken, p, w, h, W, H, [gap, gap + 20, gap + 38]) ?? nearest(taken, p, w, h, W, H) ?? [clamp(p[0] - w / 2, W - w - 3), clamp(p[1] + gap, H - h - 3), w, h] as Box
     taken.push(box)
     return box
   }

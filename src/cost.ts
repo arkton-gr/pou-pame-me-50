@@ -37,7 +37,14 @@ export const DEFAULT: Choice = { budget: 50, people: 2, hours: 2.5, trip: 2, siz
 const CONSUMPTION: Record<FuelType, readonly [number, number, number]> = {
   petrol: [6.5, 7.5, 9], diesel: [5.5, 6.5, 7.5], hybrid: [4.5, 5.5, 6.5], lpg: [8, 9.5, 11],
 }
-export const litresOf = (c: Choice): number => c.litres ?? CONSUMPTION[c.fuel][c.size]
+/**
+ * Κάθε άτομο με τα πράγματά του (περίπου 80 κιλά) ανεβάζει την κατανάλωση γύρω στα 0,15 λίτρα:
+ * οι μετρήσεις δίνουν 0,16-0,24 λίτρα ανά 100 κιλά. Οι μέσοι όροι πιο πάνω λογαριάζονται για δύο άτομα.
+ * Ό,τι έβαλε ο χρήστης με το χέρι μένει όπως είναι.
+ */
+const PER_PERSON = 0.15
+export const litresOf = (c: Choice): number =>
+  c.litres ?? Math.round((CONSUMPTION[c.fuel][c.size] + (c.people - 2) * PER_PERSON) * 10 + 1e-6) / 10
 
 /** Από πόσα ευρώ κάτω το δείχνουμε πορτοκαλί αντί για κόκκινο. */
 export const NEAR = 5
