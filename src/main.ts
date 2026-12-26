@@ -110,10 +110,12 @@ async function share(): Promise<void> {
   if (!d) return
   count('share')
   const x = estimate(d, choice, PRICES, new Date())
+  // Χωρίς ό,τι πρόσθεσε το site από όπου ήρθε ο επισκέπτης (?utm_…).
+  const url = location.origin + location.pathname + location.hash
   const text = `Πάμε ${d.name}; Βγαίνει ${euro(x.total)} ${choice.trip === 2 ? 'με επιστροφή' : 'μόνο το πήγαινε'}, με βενζίνη και διόδια.`
   try {
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text, url: location.href })
-    else { await navigator.clipboard.writeText(`${text}\n${location.href}`); toast('Αντιγράφηκε. Κάν\' το επικόλληση στην παρέα.') }
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text, url })
+    else { await navigator.clipboard.writeText(`${text}\n${url}`); toast('Αντιγράφηκε. Κάν\' το επικόλληση στην παρέα.') }
   } catch (e) {
     if ((e as Error).name !== 'AbortError') toast('Δεν έγινε. Αντίγραψε τον σύνδεσμο από πάνω.')
   }
