@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πού Πάμε με 50 €; Μονοήμερες από Αθήνα</title>
+<meta name="description" content="Βάλε πόσα χρήματα και πόσες ώρες έχεις και δες πού φτάνεις από την Αθήνα, με βενζίνη και διόδια μέσα.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="el_GR">
+<meta property="og:title" content="Πού Πάμε με 50 €;">
+<meta property="og:description" content="Μονοήμερες από Αθήνα, με βενζίνη και διόδια μέσα.">
+<meta property="og:image" content="https://arkton-gr.github.io/pou-pame-me-50/og.jpg">
+<meta property="og:url" content="https://arkton-gr.github.io/pou-pame-me-50/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#164a68">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body>
+<main id="home" hidden>
+  <div class="hero">
+    <h1>Πού πάμε με</h1>
+    <div class="amount">
+      <button data-do="budget-" aria-label="Λιγότερα χρήματα">−</button>
+      <label><input id="budget" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Πόσα χρήματα έχεις"><span>€</span></label>
+      <button data-do="budget+" aria-label="Περισσότερα χρήματα">+</button>
+    </div>
+  </div>
+  <div class="form">
+    <p class="what">Μονοήμερες από Αθήνα, με βενζίνη και διόδια μέσα.</p>
+    <div class="rows">
+      <div class="row"><span id="l-trip">Από Αθήνα</span><div class="options" role="group" aria-labelledby="l-trip"><button data-set="trip:1">Μόνο πήγαινε</button><button data-set="trip:2">Με επιστροφή</button></div></div>
+      <div class="row"><span id="l-people">Είμαστε</span><div class="options square" role="group" aria-labelledby="l-people"><button data-set="people:1">1</button><button data-set="people:2">2</button><button data-set="people:3">3</button><button data-set="people:4">4</button><button data-set="people:5">5</button></div></div>
+      <div class="row"><span>Δρόμος έως</span><div class="options"><button data-do="hours-" aria-label="Λιγότερη ώρα δρόμου">−</button><b id="hours" aria-live="polite"></b><button data-do="hours+" aria-label="Περισσότερη ώρα δρόμου">+</button></div></div>
+    </div>
+    <section class="car">
+      <h2>Το αμάξι σου</h2>
+      <div class="options three" role="group" aria-label="Μέγεθος"><button data-set="size:0">Μικρό</button><button data-set="size:1">Μεσαίο</button><button data-set="size:2">Μεγάλο / SUV</button></div>
+      <div class="options four" role="group" aria-label="Καύσιμο"><button data-set="fuel:petrol">Βενζίνη</button><button data-set="fuel:diesel">Diesel</button><button data-set="fuel:hybrid">Υβριδικό</button><button data-set="fuel:lpg">Υγραέριο</button></div>
+      <div class="litres"><span><b id="litres" aria-live="polite"></b> λίτρα / 100 χλμ. <span id="cc"></span></span><div><button data-do="litres-" aria-label="Μικρότερη κατανάλωση">−</button><button data-do="litres+" aria-label="Μεγαλύτερη κατανάλωση">+</button></div></div>
+    </section>
+    <button class="primary" data-do="list">Δείξε μου πού</button>
+  </div>
+</main>
+
+<main id="result" hidden>
+  <header class="top"><h1 id="summary"></h1><button class="text" data-do="home">Αλλαγή</button></header>
+  <div class="map">
+    <div id="map"></div>
+    <button class="back" data-do="back">Πίσω</button>
+    <div class="trip options" role="group" aria-label="Διαδρομή"><button data-set="trip:1">Μόνο πήγαινε</button><button data-set="trip:2">Με επιστροφή</button></div>
+  </div>
+  <div id="panel" tabindex="-1"></div>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
